@@ -75,11 +75,26 @@ summary{cursor:pointer;font-weight:600}
 .intro{margin:0 0 18px;font-weight:700;line-height:1.5}
 .intro span{display:block;margin-top:6px}
 .mapcard{background:#10224a;border-color:#10224a}
-.lect{border:1.5px solid var(--ink);border-radius:18px;padding:18px;margin-top:12px}
 .reveal{margin:22px 0 0;font-weight:700}
-.lect ul{margin:8px 0 0;padding-left:20px}
-.lect li{margin:4px 0}
-.lect h2{font-size:clamp(19px,1.8vw,22px);line-height:1.25}
+.lect{margin-top:14px;border:1.5px solid #7fb27a;border-radius:18px;background:#eef6ea;overflow:hidden}
+.lect-body{padding:clamp(18px,2.6vw,28px)}
+.lect-title{font:700 clamp(34px,4.6vw,52px)/1 Fredoka,system-ui,sans-serif;letter-spacing:-.02em;color:#1f5f2a;margin:0 0 8px;text-align:center}
+.lect-q{font:600 clamp(18px,1.9vw,22px)/1.3 Fredoka,system-ui,sans-serif;margin:0 0 12px}
+.lect-intro{margin:0 0 18px}
+.events{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.ev{display:flex;gap:16px;align-items:flex-start;background:#fff;border:1.5px solid #cfe3c8;border-radius:14px;padding:16px}
+.date{flex:none;width:64px;text-align:center;border-radius:12px;background:#1f5f2a;color:#fff;padding:8px 0 7px;line-height:1}
+.date .d{display:block;font:700 28px/1 Fredoka,system-ui,sans-serif}
+.date .m{display:block;font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin-top:4px}
+.ev h3{font:600 19px/1.2 Fredoka,system-ui,sans-serif;margin:0 0 4px}
+.ev p{margin:0;color:var(--soft);font-size:15px}
+.ev .time{color:var(--ink);font-weight:700;margin:6px 0 12px}
+.tix{display:inline-block;background:#c62828;color:#fff;text-decoration:none;font-weight:700;border-radius:10px;padding:8px 14px;min-height:40px}
+.tix:hover{background:#a81f1f}
+.tix:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.logos{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:20px 40px;background:#fff;border-top:1.5px solid #cfe3c8;padding:18px clamp(18px,2.6vw,28px)}
+.logos img{height:56px;width:auto}
+.logos img.te{height:40px}
 @media(max-width:700px){.sky .team{width:80%;margin:0 auto}}
 
 @media(max-width:860px){.stage{grid-template-columns:minmax(0,1fr)}.fig{width:100%}}
@@ -142,19 +157,43 @@ summary{cursor:pointer;font-weight:600}
 <div class="band" style="padding-top:0"><div class="wrap">
   <p class="reveal">Roinnfear an turas is giorra ar an leathanach seo Oíche Nollag, le cabhrú le Daidí na Nollag a chuid pleananna a dhéanamh.</p>
   <section class="lect" id="leachtai">
-    <h2>Ar mhaith leat tuilleadh eolais a fháil faoin mhatamaitic/algartaim ghaolmhara?</h2>
-    <p style="margin:0">Beidh cuir i láthair ghearra, i measc cuir i láthair eile bainteach le STEM na Nollag, dírithe ar lucht éisteachta nach saineolaithe iad, mar chuid de na imeachtaí <b>Noëlaíocht</b>, le cúpla pióga mionra / milseáin srl., 
-       i gcomhar le Taighde Éireann, Pint of Science, Ollscoil na Gaillimhe, agus STEM as Gaeilge.:</p>
-    <ul>
-      <li><strong>Coláiste na Coiribe, Bóthar Bhaile na mBúrcach, Cnoc na Cathrach, Gaillimh </strong>, ar an 11 Nollaig ó 18:30-20:30. <a href="https://www.eventbrite.com/e/noelaiocht-trathnona-11-nollaig-tickets-2005784901635"> Ticéid saor in aisce.</a></li>
-      <li><strong>Áras na nGael, 45 Sráid Dhominic, Gaillimh</strong>, ar an 12 Nollaig ó 11:00-13:00  <a href="https://www.eventbrite.ie/e/stem-na-nollag-tickets-2005593842171"> Ticéid saor in aisce. </a></li>
-    </ul>
+    <div class="lect-body">
+      <h2 class="lect-title">Noëlaíocht!</h2>
+      <p class="lect-q">Ar mhaith leat tuilleadh eolais a fháil faoin mhatamaitic/algartaim ghaolmhara?</p>
+      <p class="lect-intro">Beidh cuir i láthair ghearra, i measc cuir i láthair eile bainteach le STEM na Nollag, dírithe ar lucht éisteachta nach saineolaithe iad, mar chuid de na himeachtaí <b>Noëlaíocht</b>, le cúpla pióga mionra / milseáin srl.</p>
+      <div class="events">
+        <article class="ev">
+          <div class="date"><span class="d">11</span><span class="m">Noll</span></div>
+          <div>
+            <h3>Coláiste na Coiribe</h3>
+            <p>Bóthar Bhaile na mBúrcach, Cnoc na Cathrach, Gaillimh</p>
+            <p class="time">18:30–20:30</p>
+            <a class="tix" href="https://www.eventbrite.com/e/noelaiocht-trathnona-11-nollaig-tickets-2005784901635">Tuilleadh eolais agus ticéid saor in aisce</a>
+          </div>
+        </article>
+        <article class="ev">
+          <div class="date"><span class="d">12</span><span class="m">Noll</span></div>
+          <div>
+            <h3>Áras na nGael</h3>
+            <p>45 Sráid Dhominic, Gaillimh</p>
+            <p class="time">11:00–13:00</p>
+            <a class="tix" href="https://www.eventbrite.ie/e/stem-na-nollag-tickets-2005593842171">Tuilleadh eolais agus ticéid saor in aisce</a>
+          </div>
+        </article>
+      </div>
+    </div>
+    <div class="logos">
+      <img class="te" src="logo-te.png" alt="Taighde Éireann – Research Ireland" width="584" height="120">
+      <img src="logo-pos.png" alt="Pint of Science" width="86" height="140">
+      <img src="logo-ollscoil.png" alt="Ollscoil na Gaillimhe – University of Galway" width="299" height="140">
+      <img src="logo-stem.png" alt="STEM as Gaeilge" width="129" height="140">
+    </div>
   </section>
 </div></div>
 <div class="band" id="priobhaideacht" style="padding-top:0"><div class="wrap">
   <details>
     <summary>Fógra príobháideachta agus IS</summary>
-    <p class="small">Nuair a sheolann tú do mholadh, bailímid do chéad ainm, do scoil nó d'ollscoil nó do chomhlacht (más mian leat) agus an bealach a roghnaigh tú. Ní fhoilsítear an bealach féin, ach a fhad amháin. Ní thaispeántar iarracht ar bith ar an gclár go dtí go gbhfaomhtar í. Ní úsáidtear an t-eolas seo ach don Chlár Ceann Riain, agus coinneofar é fad a bheidh an clár ar líne. Chun d'iarracht a bhaint den chlár, scríobh chuig <span id="mail"></span>.</p>
+    <p class="small">Nuair a sheolann tú do mholadh, bailímid do chéad ainm, do scoil nó d'ollscoil nó do chomhlacht (más mian leat) agus an bealach a roghnaigh tú. Ní fhoilsítear an bealach féin, ach a fhad amháin. Ní thaispeántar iarracht ar bith ar an gclár go dtí go bhfaomhtar í. Ní úsáidtear an t-eolas seo ach don Chlár Ceann Riain, agus coinneofar é fad a bheidh an clár ar líne. Chun d'iarracht a bhaint den chlár, scríobh chuig <span id="mail"></span>.</p>
     <p class="small">Baineadh úsáid as intleacht shaorga chun an leathanach seo a dhearadh, ach ní roinnfimid d'fhreagraí le IS riamh. Próiseáiltear na turais le scarbhileoga.</p>
   </details>
    <p> Maoinithe ag Taighde Éireann tríd an gClár Discover. </p>
