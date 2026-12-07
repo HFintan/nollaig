@@ -78,13 +78,18 @@ summary{cursor:pointer;font-weight:600}
 .reveal{margin:22px 0 0;font-weight:700}
 .lect{margin-top:0;border:1.5px solid #7fb27a;border-radius:18px;background:#eef6ea;overflow:hidden}
 .lect-body{padding:clamp(18px,2.6vw,28px)}
-.lect-img{display:block;width:100%;height:auto;border-bottom:1.5px solid #cfe3c8}
+.lect-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:clamp(18px,2.6vw,32px);align-items:start}
+.poster{margin:0}
+.poster img{display:block;width:100%;height:auto;border-radius:10px;border:1.5px solid #cfe3c8}
+.poster figcaption{font-size:14px;margin-top:6px;text-align:center}
+.poster figcaption a{color:#1f5f2a;font-weight:700}
+@media(max-width:760px){.lect-top{grid-template-columns:minmax(0,1fr)}.poster{max-width:420px;margin:0 auto}}
 .puz-title{font:700 clamp(30px,4vw,44px)/1.05 Fredoka,system-ui,sans-serif;letter-spacing:-.02em;margin:0 0 4px}
 .puz-sub{margin:0 0 14px;color:var(--soft);font:600 clamp(18px,1.9vw,22px)/1.3 Fredoka,system-ui,sans-serif}
 .lect-title{font:700 clamp(34px,4.6vw,52px)/1 Fredoka,system-ui,sans-serif;letter-spacing:-.02em;color:#1f5f2a;margin:0 0 8px;text-align:center}
 .lect-q{font:600 clamp(18px,1.9vw,22px)/1.3 Fredoka,system-ui,sans-serif;margin:0 0 12px}
 .lect-intro{margin:0 0 18px}
-.events{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.events{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
 .ev{display:flex;gap:16px;align-items:flex-start;background:#fff;border:1.5px solid #cfe3c8;border-radius:14px;padding:16px}
 .date{flex:none;width:64px;text-align:center;border-radius:12px;background:#1f5f2a;color:#fff;padding:8px 0 7px;line-height:1}
 .date .d{display:block;font:700 28px/1 Fredoka,system-ui,sans-serif}
@@ -96,8 +101,10 @@ summary{cursor:pointer;font-weight:600}
 .tix:hover{background:#a81f1f}
 .tix:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .logos{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:20px 40px;background:#fff;border-top:1.5px solid #cfe3c8;padding:18px clamp(18px,2.6vw,28px)}
-.logos img{height:56px;width:auto}
-.logos img.te{height:40px}
+.logos img{height:150px;width:auto}
+.logos img.te{height:50px}
+.logos img.ollscoil{height:100px}
+.logos img.anang{height:120px}
 @media(max-width:700px){.sky .team{width:80%;margin:0 auto}}
 
 @media(max-width:860px){.stage{grid-template-columns:minmax(0,1fr)}.fig{width:100%}}
@@ -126,8 +133,10 @@ summary{cursor:pointer;font-weight:600}
 </header>
 <div class="band"><div class="wrap">
   <section class="lect" id="imeachtai">
-    <img class="lect-img" src="etim_na_nollag.pdf" alt="Póstaer" width="1600" height="800">
     <div class="lect-body">
+      <div class="lect-top">
+      <figure class="poster"><a href="etim_na_nollag.pdf"><img src="etim-na-nollag-postaer.jpg" alt="Póstaer: Oíche ETIM na Nollag, Coláiste na Coiribe, Aoine 11 Nollaig" width="900" height="1305"></a><figcaption><a href="etim_na_nollag.pdf">Íoslódáil an póstaer (PDF)</a></figcaption></figure>
+      <div class="lect-text">
       <h2 class="lect-title">ETIM na Nollag!</h2>
       <p class="lect-q">Ar mhaith leat tuilleadh eolais a fháil faoin mhatamaitic agus na halgartaim a úsáideann Daidí na Nollag chun an turas is giorra chuig na tithe ar fad a aimsiú? Nó cén fáth nach dtéann sé in aois? Nó faoi plandaí, siceolaíocht, agus soile Nollag?</p>
       <p class="lect-intro">Beidh cuir i láthair ghearra ar ETIM (eolaíocht, teicneolaíocht, innealtóireacht, mata, srl) na Nollag, dírithe ar lucht éisteachta nach saineolaithe iad, mar chuid de na himeachtaí seo, le cúpla pióga mionra / milseáin srl. Fáilte roimh chách - foghlaimeoidh idir óg agus aosta beagáinín faoin ETIM.</p>
@@ -135,28 +144,33 @@ summary{cursor:pointer;font-weight:600}
         <article class="ev">
           <div class="date"><span class="d">11</span><span class="m">Noll</span></div>
           <div>
-            <h3>Oíche ETIM na Nollag</h3>
-            <p><b>Coláiste na Coiribe</b>, Bóthar Bhaile na mBúrcach, Cnoc na Cathrach, Gaillimh</p>
+             <h2><i>Oíche ETIM na Nollag</i></h2>
+            <h3>Coláiste na Coiribe</h3>
+            <p>Bóthar Bhaile na mBúrcach, Cnoc na Cathrach, Gaillimh</p>
             <p class="time">18:30–20:30</p>
-            <a class="tix" href="https://www.eventbrite.com/e/noelaiocht-trathnona-11-nollaig-tickets-2005784901635">Tuilleadh eolais agus ticéid saor in aisce</a>
+            <a class="tix" href="https://www.eventbrite.com/e/2005784901635">Tuilleadh eolais agus ticéid saor in aisce</a>
           </div>
         </article>
         <article class="ev">
           <div class="date"><span class="d">12</span><span class="m">Noll</span></div>
           <div>
-            <h3>Noëlaíocht</h3>
-            <p><b>Áras na nGael</b>, 45 Sráid Dhominic, Gaillimh</p>
+             <h2><i>Noëlaíocht</i></h2>
+            <h3>Áras na nGael</h3>
+            <p>45 Sráid Dhominic, Gaillimh</p>
             <p class="time">11:00–13:00</p>
-            <a class="tix" href="https://www.eventbrite.ie/e/stem-na-nollag-tickets-2005593842171">Tuilleadh eolais agus ticéid saor in aisce</a>
+            <a class="tix" href="https://www.eventbrite.ie/e/2005593842171">Tuilleadh eolais agus ticéid saor in aisce</a>
           </div>
         </article>
       </div>
+      </div>
+      </div>
     </div>
     <div class="logos">
-      <img class="te" src="logo-te.png" alt="Taighde Éireann – Research Ireland" width="584" height="120">
-      <img src="logo-pos.png" alt="Pint of Science" width="86" height="140">
-      <img src="logo-ollscoil.png" alt="Ollscoil na Gaillimhe – University of Galway" width="299" height="140">
-      <img src="logo-stem.png" alt="STEM as Gaeilge" width="129" height="140">
+      <img class="te" src="logo-te.jpg" alt="Taighde Éireann – Research Ireland" height="240">
+      <img src="logo-pos.png" alt="Pint of Science" height="560">
+      <img class="ollscoil" src="logo-ollscoil.png" alt="Ollscoil na Gaillimhe – University of Galway" height="560">
+      <img src="logo-stem.jpg" alt="STEM as Gaeilge" height="560">
+       <img class="anang" src="arasnangael.jpeg" alt="Áras na nGael" height="560">
     </div>
   </section>
 </div></div>
