@@ -294,8 +294,7 @@ const house=`<symbol id="hs" viewBox="-3 -3.4 6 6.4" overflow="visible"><rect x=
 let pts='';for(let k=0;k<10;k++){const r=k%2?1.05:2.5,a=-Math.PI/2+k*Math.PI/5;pts+=(k?'L':'M')+(r*Math.cos(a)).toFixed(2)+' '+(r*Math.sin(a)).toFixed(2)}
 let towns='';for(let i=1;i<n;i++){const[lx,ly,la]=D.lbl[i];towns+=`<g class="hz" data-i="${i}" role="button" tabindex="0" aria-label="${esc(nm(i))}"><circle cx="${X(i)}" cy="${Y(i)}" r="4" fill="transparent"/><use href="#hs" x="${X(i)-2.4}" y="${Y(i)-2.7}" width="4.8" height="5.1"/><text x="${X(i)+lx}" y="${Y(i)+ly}" font-size="3.1" text-anchor="${la}" fill="#111">${esc(nm(i))}</text></g>`}
 const[bx,by,ba]=D.lbl[0];
-svg.innerHTML=`<defs>${house}</defs><path d="${D.county}" fill="#d3e8c9" stroke="#7fb27a" stroke-width=".4" stroke-linejoin="round"/><g id="other"></g><g id="mine"></g><g transform="translate(${X(0)} ${Y(0)})"><circle r="3" fill="#fff" stroke="#111" stroke-width=".4"/><path d="${pts}Z" fill="#111"/></g><text x="${X(0)+bx}" y="${Y(0)+by+1.2}" font-size="3.4" text-anchor="${ba}" fill="#111">${esc(nm(0))}</text><g id="hz">${towns}</g>`;
-const mine=document.getElementById('mine'),other=document.getElementById('other');
+svg.innerHTML=`<path d="${D.county}" fill="#d3e8c9" stroke="#7fb27a" stroke-width=".4" stroke-linejoin="round"/><rect x="3" y="3" width="62" height="21.3" rx="2" fill="#fff" pointer-events="none"/><image href="cnag-logo.png" x="5" y="5" width="58" height="18.03" pointer-events="none"/><g id="cn-mine"></g><g id="cn-dots">${dots}</g><g id="cn-home" transform="translate(${X(0)} ${Y(0)})"><circle r="3" fill="#fff" stroke="#111" stroke-width=".4"/><path d="${star}Z" fill="#111"/></g><text id="cn-homelbl" x="${X(0)+1}" y="${Y(0)+7.6}" font-size="3.4" text-anchor="end" fill="#111">${esc(nm(0))}</text>`;const mine=document.getElementById('mine'),other=document.getElementById('other');
 
 /* state */
 let route=[0];
