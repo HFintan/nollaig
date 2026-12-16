@@ -72,12 +72,23 @@ summary{cursor:pointer;font-weight:600}
 @media(max-width:700px){.skyright{order:-1;width:100%;align-items:center;flex-direction:column-reverse}.funder{align-self:flex-start}}
 .sky h1{color:#fff;margin:0 0 10px}
 .sub{margin:0;color:#dfe7fa;font-size:clamp(18px,1.8vw,22px);line-height:1.4}
-.intro{margin:0 0 18px;font-weight:700;line-height:1.5}
+.intro{margin:0 0 18px;font-weight:700;line-height:1.5;font-size:clamp(17px,1.6vw,20px)}
+.upgrade{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:0 0 22px;padding:clamp(16px,2.2vw,24px);background:var(--red);color:#fff;text-decoration:none;border-radius:18px;font:700 clamp(24px,3.2vw,36px)/1.15 Fredoka,system-ui,sans-serif;text-align:center;box-shadow:0 4px 14px rgba(198,40,40,.3)}
+.upgrade span{opacity:.85}
+.upgrade:hover{background:#a81f1f}
+.upgrade:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.puz-title.cn-title{font-size:clamp(22px,2.4vw,28px);line-height:1.25;margin-bottom:14px;text-wrap:pretty}
+.puz-title.cn-title span{display:block;font-size:clamp(30px,4vw,44px);line-height:1.05;margin-bottom:4px}
+.cn-title span{color:var(--red)}
+#conradh{scroll-margin-top:12px}
+html{scroll-behavior:smooth}
 .intro span{display:block;margin-top:6px}
 .mapcard{background:#10224a;border-color:#10224a}
 .reveal{margin:22px 0 0;font-weight:700}
 .lect{margin-top:0;border:1.5px solid #7fb27a;border-radius:18px;background:#eef6ea;overflow:hidden}
 .lect-body{padding:clamp(18px,2.6vw,28px)}
+.lect-over{margin:0 0 18px;padding:12px 16px;background:#fff;border:1.5px solid #cfe3c8;border-radius:12px;font-weight:700;text-align:center}
+.lect-over a{color:#1f5f2a}
 .lect-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:clamp(18px,2.6vw,32px);align-items:start}
 .poster{margin:0}
 .poster img{display:block;width:100%;height:auto;border-radius:10px;border:1.5px solid #cfe3c8}
@@ -142,11 +153,8 @@ summary{cursor:pointer;font-weight:600}
     </div>
   </div>
 </header>
-<div class="band"><div class="wrap">
-</div></div>
 <div class="band" id="turas"><div class="wrap">
-  <h2 class="puz-title">Cluiche: Turas Dhaidí na Nollag</h2>
-  <p class="puz-sub">An féidir leat cabhrú?</p>
+  <a class="upgrade" href="#conradh"><span>Uasdátú:</span> Leagan níos dúshlánaí&nbsp;! <b aria-hidden="true">↓</b></a>
   <p class="intro">Caithfear cuairt a thabhairt ar gach contae in Éirinn. Ag tosú agus ag críochnú i nGaillimh, cad é an bealach is giorra is féidir leat a aimsiú?<span>Cliceáil ar na tithe san ord is fearr leat.</span><span>Nuair atá na tithe ar fad cliceáilte agat, beidh tú in ann do mholadh a roinnt leis an gclár ceann riain.</span></p>
   <div class="stage">
     <div class="mapcard"><div class="fig"><svg id="map" viewBox="0 0 156.8 200" role="img" aria-label="Léarscáil d'Éirinn le háit amháin i ngach contae"></svg></div></div>
@@ -184,8 +192,7 @@ summary{cursor:pointer;font-weight:600}
 
 </div></div>
 <div class="band" id="conradh"><div class="wrap">
-  <h2 class="puz-title">Dúshlán breise: Bailte Chonradh na Gaeilge</h2>
-  <p class="puz-sub">An bhfuil tú réidh don dúshlán mór?</p>
+  <h2 class="puz-title cn-title"><span>Níos dúshlánaí:</span> Cuairt a thabhairt ar gach baile a bhfuil craobh de chuid Chonradh na Gaeilge ann.</h2>
   <p class="intro">Tá craobh de Chonradh na Gaeilge i níos mó ná 100 baile ar fud na hÉireann (agus cinn eile thar lear nach bhfuil ar an léarscáil seo). Ag tosú agus ag críochnú i mBaile Átha Cliath, cad é an turas is giorra is féidir leat a aimsiú le haghaidh Daidí na Nollag?<span>Cliceáil nó tapáil ar na bailte san ord is fearr leat, nó roghnaigh baile ón liosta.</span><span>Úsáid + agus − chun zúmáil isteach, agus tarraing an léarscáil chun í a bhogadh.</span></p>  <div class="stage">
     <div class="mapcard"><div class="fig"><div class="cn-tools"><button type="button" id="cn-zin" aria-label="Zúmáil isteach">+</button><button type="button" id="cn-zout" aria-label="Zúmáil amach">−</button></div><div class="cn-tip" id="cn-tip" hidden></div><svg id="cn-map" class="cn-map" viewBox="0 0 156.8 200" role="img" aria-label="Léarscáil d'Éirinn le gach baile a bhfuil craobh de Chonradh na Gaeilge ann"></svg></div></div>
     <div class="side">
@@ -219,18 +226,10 @@ summary{cursor:pointer;font-weight:600}
   </div>
   <p class="small cn-credit">Bailte bunaithe ar liosta craobhacha Chonradh na Gaeilge (cnag.ie). Léarscáil: Natural Earth.</p>
 </div></div>
-<div class="band" id="priobhaideacht" style="padding-top:0"><div class="wrap">
-  <details>
-    <summary>Fógra príobháideachta agus IS</summary>
-    <p class="small">Nuair a sheolann tú do mholadh, bailímid do chéad ainm, do scoil nó d'ollscoil nó do chomhlacht (más mian leat) agus an bealach a roghnaigh tú. Ní fhoilsítear an bealach féin, ach a fhad amháin. Ní thaispeántar iarracht ar bith ar an gclár go dtí go bhfaomhtar í. Ní úsáidtear an t-eolas seo ach don Chlár Ceann Riain, agus coinneofar é fad a bheidh an clár ar líne. Chun d'iarracht a bhaint den chlár, scríobh chuig <span id="mail"></span>.</p>
-    <p class="small">Baineadh úsáid as intleacht shaorga chun an leathanach seo a dhearadh, ach ní roinnfimid d'fhreagraí le IS riamh. Próiseáiltear na turais le scarbhileoga.</p>
-  </details>
-   <p> Maoinithe ag Taighde Éireann tríd an gClár Discover. </p>
-  <p class="small">Léarscáil: Natural Earth agus Code for Germany. Íomhánna: Font Awesome (CC BY 4.0) agus game-icons.net (CC BY 3.0).</p>
-</div></div>
+<div class="band" style="padding-top:0"><div class="wrap">
   <section class="lect" id="imeachtai">
-              <h1>Tá na himeachtái thíos thart, ach feicfimid an bhliain seo chugainn sibh! Tá cúpla ghrianghraf ó na himeachtaí ar fáil sa <a href="https://etim.ie/gailearai/">Ghailearaí</a></h1>
     <div class="lect-body">
+      <p class="lect-over">Tá na himeachtaí thíos thart, ach feicfimid an bhliain seo chugainn sibh! Tá cúpla grianghraf ó na himeachtaí ar fáil sa <a href="https://etim.ie/gailearai/">Ghailearaí</a>.</p>
       <div class="lect-top">
       <figure class="poster"><a href="etim_na_nollag.pdf"><img src="etim-na-nollag-postaer.jpg" alt="Póstaer: Oíche ETIM na Nollag, Coláiste na Coiribe, Aoine 11 Nollaig" width="900" height="1305"></a><figcaption><a href="etim_na_nollag.pdf">Íoslódáil an póstaer (PDF)</a></figcaption></figure>
       <div class="lect-text">
@@ -270,6 +269,16 @@ summary{cursor:pointer;font-weight:600}
        <img class="anang" src="arasnangael.jpeg" alt="Áras na nGael" height="560">
     </div>
   </section>
+</div></div>
+<div class="band" id="priobhaideacht" style="padding-top:0"><div class="wrap">
+  <details>
+    <summary>Fógra príobháideachta agus IS</summary>
+    <p class="small">Nuair a sheolann tú do mholadh, bailímid do chéad ainm, do scoil nó d'ollscoil nó do chomhlacht (más mian leat) agus an bealach a roghnaigh tú. Ní fhoilsítear an bealach féin, ach a fhad amháin. Ní thaispeántar iarracht ar bith ar an gclár go dtí go bhfaomhtar í. Ní úsáidtear an t-eolas seo ach don Chlár Ceann Riain, agus coinneofar é fad a bheidh an clár ar líne. Chun d'iarracht a bhaint den chlár, scríobh chuig <span id="mail"></span>.</p>
+    <p class="small">Baineadh úsáid as intleacht shaorga chun an leathanach seo a dhearadh, ach ní roinnfimid d'fhreagraí le IS riamh. Próiseáiltear na turais le scarbhileoga.</p>
+  </details>
+   <p> Maoinithe ag Taighde Éireann tríd an gClár Discover. </p>
+  <p class="small">Léarscáil: Natural Earth agus Code for Germany. Íomhánna: Font Awesome (CC BY 4.0) agus game-icons.net (CC BY 3.0).</p>
+</div></div>
    
 <script>
 {
